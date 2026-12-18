@@ -1,0 +1,59 @@
+:root {
+  --bg: #f0f3fb; --ink: #142143; --muted: #54617c; --line: #dce1ef;
+  --card: #fff; --accent: #5145c7; --tint: #eeecff;
+  --hero: #20204f; --contrast: #fff;
+  font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+main { width: min(1080px, 92%); margin: auto; padding: 28px 0 }
+header, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+header { padding-bottom: 20px; border-bottom: 1px solid var(--line) }
+header strong { display: flex; align-items: center; gap: 11px; font-size: 20px; letter-spacing: -.5px }
+.mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: var(--hero); color: var(--contrast); font: bold 24px/1 Georgia, serif }
+.tag, footer, small { font: 600 12px/1.6 Consolas, monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted) }
+h1 { margin: 31px 0 6px; font: 700 clamp(32px, 4vw, 48px)/1.12 "Segoe UI", sans-serif; letter-spacing: -.04em }
+h2 { font-size: 20px; letter-spacing: -.025em }
+.intro { color: var(--muted); font-size: 17px; margin-bottom: 29px }
+section { border: 1px solid var(--line); background: var(--card); padding: 26px; border-radius: 18px; min-width: 0 }
+.split { display: grid; grid-template-columns: 1fr 1.28fr; gap: 22px }
+button, select, input, textarea { font: inherit; color: inherit; padding: 10px 14px; border: 1px solid var(--line); background: var(--card); border-radius: 9px; min-width: 0; max-width: 100% }
+button, select { font-weight: 600; cursor: pointer }
+button:hover { border-color: var(--accent) }
+button.primary { background: var(--hero); color: var(--contrast); border-color: transparent }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+input { accent-color: var(--accent) }
+.hero { background: var(--hero); color: var(--contrast); border: none }
+.hero small { color: inherit; opacity: .8 }
+.line { padding: 14px 0; border-bottom: 1px solid var(--line) }
+.note { color: var(--muted); font-size: 15px; margin-top: 16px }
+#error:not(:empty) { background: #ffe3de; color: #962622; border-radius: 9px; padding: 10px; margin-bottom: 15px }
+footer { margin-top: 20px; font-size: 11px; text-align: right }
+.receipt { overflow: hidden; padding: 0 }
+.receipt .hero, .proof { padding: 28px }
+#state { padding: 4px 13px; background: #d3cbff; color: #281c63; border-radius: 30px }
+.hero p { margin: 15px 0 6px; color: #c6c6ee }
+.hero strong { color: white; font-size: 46px; letter-spacing: -2px }
+progress { display: block; width: 100%; height: 12px; margin: 12px 0 15px; border: 0; border-radius: 9px; overflow: hidden; accent-color: #9de6d4 }
+progress::-webkit-progress-bar { background: #42416c }
+progress::-webkit-progress-value { background: #9de6d4 }
+#events b { font-family: Consolas, monospace; color: var(--accent) }
+#events .line { display: grid; grid-template-columns: 1fr 1fr 1.2fr; font-size: 15px }
+#events span:last-child { text-align: right }
+.controls { margin-top: 21px }
+.expiry { display: block; margin-top: 19px }
+pre { margin-bottom: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--accent); background: var(--tint); padding: 13px; border-radius: 10px; font: 14px/1.5 Consolas, monospace }
+#check { color: #136956; font-size: 14px }
+button:disabled { opacity: .48; cursor: default }
+@media (max-width: 760px) { section.receipt { padding: 0 } }
+@media (max-width: 760px) {
+  main { padding: 18px 0 }
+  .split { grid-template-columns: minmax(0, 1fr) }
+  section { padding: 18px }
+  header .tag { display: none }
+  h1 { margin-top: 22px }
+  .row { flex-wrap: wrap }
+}

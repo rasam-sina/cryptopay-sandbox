@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>CryptoPay</title>
+  <link href="style.css" rel="stylesheet">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><span class="mark" aria-hidden="true">◈</span>CryptoPay</strong>
+      <span class="tag">Payment simulator</span>
+    </header>
+    <h1>Follow a payment</h1>
+    <p class="intro">Replay transfer updates and see when funds count toward an invoice.</p>
+    <p id="error" role="alert"></p>
+    <div class="split">
+      <section>
+        <div class="row"><h2>Transfer history</h2><button id="reset">Reset</button></div>
+        <label class="row line">Required confirmations
+          <select id="required"><option>1</option><option selected>2</option><option>3</option></select>
+        </label>
+        <div id="events"></div>
+        <div class="row controls">
+          <button class="primary" id="advance">Next event →</button>
+          <button id="repeat">Replay last</button>
+        </div>
+        <label class="expiry"><input type="checkbox" id="expired"> Simulate invoice expiry</label>
+      </section>
+      <section class="receipt" aria-live="polite">
+        <div class="hero">
+          <div class="row"><small>Invoice &nbsp; INV-2048</small><b id="state"></b></div>
+          <p><strong id="paid"></strong> / 120.00 DEMO</p>
+          <progress id="meter" max="120" value="0" aria-label="Settled amount"></progress>
+          <div class="row"><span id="pending"></span><span id="left"></span></div>
+        </div>
+        <div class="proof">
+          <div class="row"><h2>Webhook preview</h2><b id="check"></b></div>
+          <pre id="payload"></pre>
+          <p class="note" id="replays"></p>
+        </div>
+      </section>
+    </div>
+    <footer>Local demo &nbsp; / &nbsp; Synthetic examples only</footer>
+  </main>
+</body>
+</html>
